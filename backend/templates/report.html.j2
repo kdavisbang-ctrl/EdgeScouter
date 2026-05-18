@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scouting Report — {{ report.team_identified }}</title>
+<link rel="stylesheet" href="report.css">
+</head>
+<body>
+
+{# ========== COVER ========== #}
+<section class="cover">
+  <div class="cover-bar-top"></div>
+  <div class="cover-frame">
+    <div class="cover-eyebrow">Football Scout · AI Game Film Analysis</div>
+    <h1 class="cover-title">{{ report.team_identified }}</h1>
+    <div class="cover-context">{{ report.game_context }}</div>
+    <div class="cover-meta">
+      {% if prepared_for %}
+        <div class="prepared-for"><span>Prepared for</span><strong>{{ prepared_for }}</strong></div>
+      {% endif %}
+      <div class="prepared-date"><span>Generated</span><strong>{{ generated_date }}</strong></div>
+    </div>
+  </div>
+  <div class="cover-foot">Scouting Report</div>
+  <div class="cover-bar-bottom"></div>
+</section>
+
+{# ========== TOP 5 KEYS TO VICTORY ========== #}
+<section class="hero page-break">
+  <div class="section-label">The Game Plan</div>
+  <h2 class="hero-title">Top 5 Keys to Victory</h2>
+  <ol class="keys-list">
+    {% for key in report.top_5_keys_to_victory %}
+    <li>
+      <span class="key-number">{{ loop.index }}</span>
+      <span class="key-text">{{ key }}</span>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+{# ========== OVERALL ASSESSMENT ========== #}
+<section class="assessment page-break">
+  <div class="section-label">Scouting Summary</div>
+  <h2>Overall Assessment</h2>
+
+  <div class="assessment-grid">
+    <div class="assessment-card strengths">
+      <h3>Strengths</h3>
+      <ul>
+        {% for item in report.overall_assessment.strengths %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="assessment-card weaknesses">
+      <h3>Weaknesses</h3>
+      <ul>
+        {% for item in report.overall_assessment.weaknesses %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="assessment-card tendencies">
+      <h3>Tendencies</h3>
+      <ul>
+        {% for item in report.overall_assessment.tendencies %}<li>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# ========== OFFENSE ========== #}
+<section class="unit page-break">
+  <div class="section-label">Offense</div>
+  <h2>Beating Their Offense</h2>
+  <div class="scheme-block">
+    <h3>Scheme</h3>
+    <p>{{ report.offense.scheme }}</p>
+  </div>
+
+  <div class="how-to-beat">
+    <h3>How to Beat It</h3>
+    <ul>
+      {% for item in report.offense.how_to_beat %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <h3 class="positions-heading">Position-by-Position</h3>
+  {% for slug, data in report.offense.positions.items() %}
+  <div class="position-card">
+    <h4>{{ position_labels[slug] }}</h4>
+    <div class="position-body">
+      <div class="observations">
+        <div class="label">Observations</div>
+        <p>{{ data.observations }}</p>
+      </div>
+      <div class="exploit">
+        <div class="label">How to Exploit</div>
+        <p>{{ data.exploit }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{# ========== DEFENSE ========== #}
+<section class="unit page-break">
+  <div class="section-label">Defense</div>
+  <h2>Beating Their Defense</h2>
+  <div class="scheme-block">
+    <h3>Scheme</h3>
+    <p>{{ report.defense.scheme }}</p>
+  </div>
+
+  <div class="how-to-beat">
+    <h3>How to Beat It</h3>
+    <ul>
+      {% for item in report.defense.how_to_beat %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+  </div>
+
+  <h3 class="positions-heading">Position-by-Position</h3>
+  {% for slug, data in report.defense.positions.items() %}
+  <div class="position-card">
+    <h4>{{ position_labels[slug] }}</h4>
+    <div class="position-body">
+      <div class="observations">
+        <div class="label">Observations</div>
+        <p>{{ data.observations }}</p>
+      </div>
+      <div class="exploit">
+        <div class="label">How to Exploit</div>
+        <p>{{ data.exploit }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{# ========== SPECIAL TEAMS ========== #}
+<section class="unit page-break">
+  <div class="section-label">Special Teams</div>
+  <h2>Special Teams Breakdown</h2>
+
+  {% for slug, data in report.special_teams.items() %}
+  <div class="position-card">
+    <h4>{{ position_labels[slug] }}</h4>
+    <div class="position-body">
+      <div class="observations">
+        <div class="label">Observations</div>
+        <p>{{ data.observations }}</p>
+      </div>
+      <div class="exploit">
+        <div class="label">How to Exploit</div>
+        <p>{{ data.exploit }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{# ========== APPENDIX ========== #}
+{% if frames %}
+<section class="appendix page-break">
+  <div class="section-label">Appendix</div>
+  <h2>Reference Frames from Film</h2>
+  <p class="appendix-intro">Selected frames sampled from the film during analysis. Timestamps reference the source video.</p>
+  <div class="frames-grid">
+    {% for frame in frames %}
+    <figure class="frame">
+      <img src="file://{{ frame.path }}" alt="Frame at {{ frame.timestamp }}">
+      <figcaption>
+        <span class="timestamp">{{ frame.timestamp }}</span>
+        {% if frame.caption %}<span class="caption">{{ frame.caption }}</span>{% endif %}
+      </figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{# ========== DISCLAIMER FOOTER (rendered on every page via @page in CSS) ========== #}
+
+</body>
+</html>
